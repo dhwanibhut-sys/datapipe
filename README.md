@@ -14,7 +14,7 @@ This system demonstrates advanced data pipeline capabilities by:
 - **Serving data via REST API** with pagination and filtering
 - **Supporting cloud database integration** with automated deployment
 
-**Key Achievement**: Successfully maintains foreign key relationships across different data destinations (e.g., CSV files reference PostgreSQL primary keys).
+**Key Achievement**: Developed schema-driven data pipeline framework that dynamically generates database schemas from JSON models. Automated synthetic data generation of 150K+ records with referential integrity across PostgreSQL, CSV, and JSON formats. Won 1st place at Hackathon.
 
 ## 🏗️ System Architecture
 
@@ -50,14 +50,14 @@ The system generates a complete e-commerce database with **6 interconnected tabl
 
 | Table | Records | Output Format | Description |
 |-------|---------|---------------|-------------|
-| `categories` | 25 | PostgreSQL | Product category hierarchy |
-| `users` | 150 | CSV + PostgreSQL* | Customer information |
-| `products` | 300 | JSON + PostgreSQL* | Product catalog |
-| `orders` | 200 | API (PostgreSQL) | Customer orders |
-| `order_items` | 500 | PostgreSQL | Order line items |
-| `reviews` | 400 | CSV | Product reviews |
+| `categories` | 1,000 | PostgreSQL | Product category hierarchy |
+| `users` | 20,000 | CSV + PostgreSQL* | Customer information |
+| `products` | 30,000 | JSON + PostgreSQL* | Product catalog |
+| `orders` | 30,000 | API (PostgreSQL) | Customer orders |
+| `order_items` | 60,000 | PostgreSQL | Order line items |
+| `reviews` | 15,000 | CSV | Product reviews |
 
-**Total Generated Records**: 1,575 across all formats
+**Total Generated Records**: 156,000 across all formats
 
 *Dual destination for foreign key integrity
 
@@ -109,7 +109,7 @@ Edit .env with your database credentials
 ### 1. Complete Pipeline Execution
 ```python data_pipeline.py --model ecommerce_model.json --env .env```
 
-**Output**: Creates database schema, generates 1,575 records, exports to all formats
+**Output**: Creates database schema, generates 156,000 records, exports to all formats
 
 ### 2. Database Export
 ```python data_pipeline.py export-db --env .env --output exports/database_dump.sql```
@@ -186,8 +186,8 @@ ls -la exports/csv/ # Should contain users.csv, reviews.csv
 ls -la exports/json/ # Should contain products.json
 
 3. Verify database content (using your database client)
-SELECT COUNT() FROM categories; # Should return 25
-SELECT COUNT() FROM order_items; # Should return 500
+SELECT COUNT() FROM categories; # Should return 1000
+SELECT COUNT() FROM order_items; # Should return 60000
 
 4. Test API endpoints
 curl http://localhost:8000/orders?limit=5
@@ -235,7 +235,7 @@ The system includes comprehensive error handling:
 
 **Typical Performance** (on 4GB RAM system):
 - **Schema Creation**: < 30 seconds
-- **Data Generation**: 2-3 minutes for 1,575 records
+- **Data Generation**: 4-10 minutes for 156,000 records
 - **Multi-Format Export**: < 1 minute
 - **API Response Time**: < 200ms for paginated queries
 
